@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.iq
+*.wav
+*.raw
+captured_waterfall.png
+.venv/
