@@ -67,7 +67,7 @@ For each bitmap row, transmitted from bottom to top so it reads right-side up as
 
 ### 3. Avoiding the SDR DC Spike
 
-RTL-SDR receivers often exhibit a vertical DC spike at the exact hardware center frequency. By default, `paint_rf.py` centers transmissions at `433.858 MHz` with a `96 kHz` span from `433.810 MHz` to `433.906 MHz`, sitting cleanly to the left of a `433.920 MHz` SDR tune point.
+RTL-SDR receivers often exhibit a vertical DC spike at the exact hardware center frequency. By default, `src/paint_rf.py` centers transmissions at `433.858 MHz` with a `96 kHz` span from `433.810 MHz` to `433.906 MHz`, sitting cleanly to the left of a `433.920 MHz` SDR tune point.
 
 ## GQRX Settings and the FFT Overlap Discovery
 
@@ -87,22 +87,24 @@ Switching to a larger FFT window eliminates blind time completely:
 
 ## Usage
 
+All host-side generators live under `src/`.
+
 ### Paint multi-line text
 
 Long strings automatically wrap across centered lines and fit inside the configured RF span. You can also force manual line breaks with `|` or `\n`.
 
 ```bash
-python3 paint_rf.py --text "HELLO|WORLD" --center 433858000 --span 96000 --row-ms 500 --repeat 2
+python3 src/paint_rf.py --text "TE VOY A|ESCALAR" --center 433858000 --span 96000 --row-ms 500 --repeat 2
 ```
 
 ### Paint built-in pixel art presets
 
 ```bash
 # Space Invader
-python3 paint_rf.py --preset invader --center 433858000 --step 9000 --row-ms 600 --repeat 2
+python3 src/paint_rf.py --preset invader --center 433858000 --step 9000 --row-ms 600 --repeat 2
 
 # Heart
-python3 paint_rf.py --preset heart --center 433858000 --step 9000 --row-ms 600 --repeat 2
+python3 src/paint_rf.py --preset heart --center 433858000 --step 9000 --row-ms 600 --repeat 2
 ```
 
 ### Paint a custom PNG or JPG image
@@ -110,23 +112,23 @@ python3 paint_rf.py --preset heart --center 433858000 --step 9000 --row-ms 600 -
 Use `--invert` when converting dark artwork on a white background so the dark strokes transmit RF.
 
 ```bash
-python3 paint_rf.py --image logo.png --width 20 --invert --center 433858000 --span 96000 --row-ms 500
+python3 src/paint_rf.py --image logo.png --width 20 --invert --center 433858000 --span 96000 --row-ms 500
 ```
 
 ### Export standalone Flipper JavaScript without a connected device
 
 ```bash
-python3 paint_rf.py --preset invader --out examples/invader_waterfall.js
+python3 src/paint_rf.py --preset invader --out examples/invader_waterfall.js
 ```
 
-Copy the generated `.js` file to `/ext/apps/Scripts/` on the Flipper SD card and run it standalone from **Apps -> Scripts** with no computer attached.
+Ready-to-run standalone scripts are also included in `examples/`. Copy any `.js` file from `examples/` to `/ext/apps/Scripts/` on the Flipper SD card and run it directly from **Apps -> Scripts** with no computer attached.
 
 ### Headless RTL-SDR capture to PNG
 
-If GQRX is closed, `capture_waterfall.py` records raw IQ with `rtl_sdr`, triggers the script on the Flipper Zero, and renders a PNG waterfall image directly:
+If GQRX is closed, `src/capture_waterfall.py` records raw IQ with `rtl_sdr`, triggers the script on the Flipper Zero, and renders a PNG waterfall image directly:
 
 ```bash
-python3 capture_waterfall.py --port /dev/ttyACM0 --sdr-freq 433920000 --out captured_waterfall.png
+python3 src/capture_waterfall.py --port /dev/ttyACM0 --sdr-freq 433920000 --out captured_waterfall.png
 ```
 
 ## Hardware Verification and Troubleshooting
@@ -149,10 +151,13 @@ Before transmitting, you can confirm the external CC1101 responds on SPI by read
 │   ├── gqrx-text-demo.jpg
 │   └── rtlsdr-invader-demo.png
 ├── examples/
-│   └── invader_waterfall.js
-├── capture_waterfall.py
+│   ├── heart_waterfall.js
+│   ├── invader_waterfall.js
+│   └── te_voy_a_escalar.js
+├── src/
+│   ├── capture_waterfall.py
+│   └── paint_rf.py
 ├── LICENSE
-├── paint_rf.py
 ├── README.md
 └── requirements.txt
 ```
