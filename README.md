@@ -4,6 +4,10 @@ Draw pixel art, custom images, and multi-line text directly onto a live SDR wate
 
 No custom `.fap` compilation is required. A Python host script converts text or images into Flipper JavaScript that talks directly to the external CC1101 over SPI, configures an unmodulated continuous wave carrier, and hops rapidly across frequency columns to paint each row over the air.
 
+## Purpose
+
+This project exists to spread a friend's legendary inside joke, `"te voy a escalar"`, across every available electronic medium and license-free radio frequency band. What started on an ESP32 display now travels over the air on the 433 MHz ISM band, with zero amateur radio license required and full compliance with low-power benchtop RF experimentation.
+
 ## Live Captures
 
 ### Multi-line text captured live in GQRX with an RTL-SDR
